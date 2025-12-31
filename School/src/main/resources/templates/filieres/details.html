@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Détails filière</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<div class="container py-4">
+    <h1>Détails filière</h1>
+
+    <div class="card mb-3">
+        <div class="card-body">
+            <p><strong>Code:</strong> <span th:text="${filiere.code}"></span></p>
+            <p><strong>Nom:</strong> <span th:text="${filiere.name}"></span></p>
+        </div>
+    </div>
+
+    <h3>Élèves de la filière</h3>
+    <ul class="list-group mb-3">
+        <li class="list-group-item" th:each="e : ${filiere.eleves}"
+            th:text="${e.nom + ' ' + e.prenom}"></li>
+        <li class="list-group-item" th:if="${#lists.isEmpty(filiere.eleves)}">Aucun élève</li>
+    </ul>
+
+    <h3>Cours de la filière</h3>
+    <ul class="list-group mb-3">
+        <li class="list-group-item d-flex justify-content-between align-items-center"
+            th:each="c : ${filiere.cours}">
+            <span th:text="${c.code + ' - ' + c.intutule}"></span>
+            <form th:action="@{/filieres/{id}/cours/{coursId}/remove(id=${filiere.id}, coursId=${c.cours_id})}" method="post">
+                <button class="btn btn-sm btn-outline-danger" type="submit">Retirer</button>
+            </form>
+        </li>
+        <li class="list-group-item" th:if="${#lists.isEmpty(filiere.cours)}">Aucun cours</li>
+    </ul>
+
+    <h4>Ajouter un cours à la filière</h4>
+    <form th:action="@{/filieres/{id}/cours/add(id=${filiere.id})}" method="post" class="d-flex gap-2 mb-3">
+        <select class="form-select" name="coursId" required>
+            <option value="" disabled selected>-- Choisir un cours --</option>
+            <option th:each="c : ${allCours}" th:value="${c.cours_id}" th:text="${c.code + ' - ' + c.intutule}"></option>
+        </select>
+        <button class="btn btn-primary" type="submit">Ajouter</button>
+    </form>
+
+    <div class="d-flex gap-2">
+        <a class="btn btn-primary" th:href="@{/filieres/{id}/edit(id=${filiere.id})}">Modifier</a>
+        <a class="btn btn-secondary" th:href="@{/filieres}">Retour</a>
+    </div>
+</div>
+</body>
+</html>

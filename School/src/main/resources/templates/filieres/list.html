@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Filières')}"></head>
+
+<body>
+<div th:replace="~{fragments/layout :: layout(~{::section})}">
+  <section class="container py-4">
+
+    <!-- Header -->
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+      <div>
+        <h1 class="h3 mb-1">Filières</h1>
+        <p class="text-muted mb-0">Gestion des filières académiques</p>
+      </div>
+
+      <div class="d-flex align-items-center gap-2">
+        <a class="btn btn-primary" th:href="@{/filieres/new}">
+          <span class="me-1">+</span> Nouvelle filière
+        </a>
+      </div>
+    </div>
+
+    <!-- Card -->
+    <div class="card border-0 shadow-sm">
+      <div class="card-body p-0">
+
+        <!-- Empty state -->
+        <div class="p-4" th:if="${#lists.isEmpty(filieres)}">
+          <div class="text-center py-5">
+            <div class="mb-2">
+              <span class="badge text-bg-light">Aucune donnée</span>
+            </div>
+            <h2 class="h5 mb-2">Aucune filière enregistrée</h2>
+            <p class="text-muted mb-4">Commence par créer une nouvelle filière.</p>
+            <a class="btn btn-primary" th:href="@{/filieres/new}">Créer une filière</a>
+          </div>
+        </div>
+
+        <!-- Table -->
+        <div class="table-responsive" th:if="${!#lists.isEmpty(filieres)}">
+          <table class="table align-middle mb-0">
+            <thead class="table-light">
+            <tr>
+              <th class="ps-4" style="width: 90px;">ID</th>
+              <th style="width: 160px;">Code</th>
+              <th>Nom</th>
+              <th class="text-end pe-4" style="width: 260px;">Actions</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            <tr th:each="f : ${filieres}">
+              <td class="ps-4">
+                <span class="text-muted" th:text="${f.id}"></span>
+              </td>
+
+              <td>
+                <span class="badge text-bg-secondary" th:text="${f.code}"></span>
+              </td>
+
+              <td>
+                <div class="fw-semibold" th:text="${f.name}"></div>
+                <div class="text-muted small">Filière académique</div>
+              </td>
+
+              <td class="text-end pe-4">
+                <div class="d-inline-flex gap-2">
+                  <a class="btn btn-sm btn-outline-secondary"
+                     th:href="@{/filieres/{id}(id=${f.id})}">
+                    Détails
+                  </a>
+
+                  <a class="btn btn-sm btn-outline-primary"
+                     th:href="@{/filieres/{id}/edit(id=${f.id})}">
+                    Modifier
+                  </a>
+
+                  <form class="d-inline"
+                        th:action="@{/filieres/{id}/delete(id=${f.id})}"
+                        method="post"
+                        onsubmit="return confirm('Confirmer la suppression de cette filière ?');">
+                    <button class="btn btn-sm btn-outline-danger" type="submit">
+                      Supprimer
+                    </button>
+                  </form>
+                </div>
+              </td>
+            </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Petite note -->
+    <div class="text-muted small mt-3" th:if="${!#lists.isEmpty(filieres)}">
+      Astuce : utilise “Modifier” pour mettre à jour le code/nom, et “Détails” pour consulter l’ensemble des informations.
+    </div>
+
+  </section>
+</div>
+
+<!-- Style léger local (optionnel) -->
+<style>
+  .card { border-radius: 14px; }
+  .table > :not(caption) > * > * { padding-top: .9rem; padding-bottom: .9rem; }
+  .btn { border-radius: 10px; }
+  .badge { border-radius: 999px; font-weight: 600; }
+</style>
+</body>
+</html>

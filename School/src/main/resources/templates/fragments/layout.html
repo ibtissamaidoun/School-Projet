@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(title)">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title th:text="${title} ?: 'SchoolApp'">SchoolApp</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        :root{
+            --brand-1:#1e3c72;
+            --brand-2:#2a5298;
+            --surface:#ffffff;
+            --bg:#f5f7fb;
+            --border:#e9ecef;
+        }
+
+
+        body{
+            background: transparent; /* ou retirez cette ligne complètement */
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+        }
+
+        .navbar-custom{
+            background: linear-gradient(135deg, var(--brand-1) 0%, var(--brand-2) 100%);
+            box-shadow: 0 6px 18px rgba(0,0,0,.10);
+        }
+
+        .navbar-brand{
+            font-weight: 700;
+            letter-spacing: -.3px;
+        }
+
+        .nav-link{
+            font-weight: 600;
+            opacity: .92;
+            border-radius: .5rem;
+            padding: .5rem .75rem !important;
+        }
+
+        .nav-link:hover{
+            background: rgba(255,255,255,.12);
+            opacity: 1;
+        }
+
+        .nav-link.active{
+            background: rgba(255,255,255,.20);
+            opacity: 1;
+        }
+
+        main{
+            min-height: calc(100vh - 72px - 76px);
+            padding-top: 1.25rem;
+            padding-bottom: 1.25rem;
+        }
+
+        .page-shell{
+            max-width: 1200px;
+        }
+
+        .card{
+            border: 1px solid var(--border);
+            border-radius: 1rem;
+        }
+
+        .shadow-soft{
+            box-shadow: 0 10px 30px rgba(17,24,39,.06);
+        }
+
+        .footer{
+            background: var(--surface);
+            border-top: 1px solid var(--border);
+        }
+
+        .footer small{
+            color: #6c757d;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR (fragment réutilisable) -->
+<nav class="navbar navbar-expand-lg navbar-dark navbar-custom" th:fragment="navbar">
+    <div class="container page-shell">
+        <a class="navbar-brand d-flex align-items-center gap-2" th:href="@{/}">
+            <span class="rounded-circle d-inline-block" style="width:10px;height:10px;background:rgba(255,255,255,.9)"></span>
+            SchoolApp
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain"
+                aria-controls="navMain" aria-expanded="false" aria-label="Menu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navMain">
+            <ul class="navbar-nav ms-auto gap-1">
+                <li class="nav-item">
+                    <a class="nav-link"
+                       th:href="@{/}"
+                       th:classappend="${#httpServletRequest != null and #httpServletRequest.requestURI == '/'} ? ' active' : ''">
+                        Accueil
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link"
+                       th:href="@{/eleves}"
+                       th:classappend="${#httpServletRequest != null and #strings.startsWith(#httpServletRequest.requestURI, '/eleves')} ? ' active' : ''">
+                        Élèves
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link"
+                       th:href="@{/filieres}"
+                       th:classappend="${#httpServletRequest != null and #strings.startsWith(#httpServletRequest.requestURI, '/filieres')} ? ' active' : ''">
+                        Filières
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link"
+                       th:href="@{/cours}"
+                       th:classappend="${#httpServletRequest != null and #strings.startsWith(#httpServletRequest.requestURI, '/cours')} ? ' active' : ''">
+                        Cours
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- LAYOUT principal : inclut automatiquement la navbar + contenu + footer -->
+<div th:fragment="layout(content)">
+    <!-- IMPORTANT : navbar affichée sur toutes les pages qui utilisent layout(...) -->
+    <div th:replace="~{fragments/layout :: navbar}"></div>
+
+    <main class="container page-shell">
+        <div th:replace="${content}"></div>
+    </main>
+
+    <footer class="footer py-4">
+        <div class="container page-shell d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-2">
+            <small>© 2025 SchoolApp – Système de gestion académique</small>
+            <small>Version 1.0.0</small>
+        </div>
+    </footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
